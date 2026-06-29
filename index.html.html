@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6efe6">
+<title>Приглашение Алексей &amp; Анна</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<script>
+document.documentElement.classList.add("js");
+</script>
+
+<style>
+:root{
+    --page-bg:#f6efe6;
+    --text:#3a2f25;
+    --accent:#8b6b3f;
+    --card-bg:rgba(255,255,255,0.76);
+    --card-border:rgba(201,168,120,0.35);
+    --shadow:0 12px 35px rgba(0,0,0,0.08);
+    --hero-shift:0px;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:"Noto Serif", serif;
+    background:var(--page-bg);
+    color:var(--text);
+    text-rendering:optimizeLegibility;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background:
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,0.45), transparent 28%),
+        radial-gradient(circle at 80% 85%, rgba(201,168,120,0.16), transparent 30%);
+    z-index:-1;
+}
+
+.hero{
+    position:relative;
+    min-height:100vh;
+    min-height:100svh;
+    background-image:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url("wedding-bg.jpg");
+    background-position:center, center calc(50% + var(--hero-shift));
+    background-size:cover, cover;
+    background-repeat:no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    overflow:hidden;
+    isolation:isolate;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:-1px;
+    height:140px;
+    background:linear-gradient(to bottom, rgba(246,239,230,0), var(--page-bg));
+    pointer-events:none;
+    z-index:1;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    padding:20px;
+    animation:heroReveal 1200ms ease both;
+}
+
+/* Заголовок: слово + имена */
+.hero-title{
+    margin:0;
+    text-shadow:0 8px 28px rgba(0,0,0,0.24);
+}
+
+.hero-word{
+    font-family:"Noto Serif", serif;
+    font-size:22px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    display:block;
+    margin-bottom:4px;
+}
+
+/* Имёна: Great Vibes – более рукописный, с длинными плавными линиями */
+.hero-names{
+    font-family:"Great Vibes", cursive;
+    font-size:54px;
+    line-height:1.1;
+    font-weight:400;
+    letter-spacing:1px;
+}
+
+.hero-sub{
+    font-size:18px;
+    margin-top:10px;
+    letter-spacing:1px;
+    opacity:0.92;
+}
+
+.timer{
+    margin-top:20px;
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.timer div{
+    background:rgba(255,255,255,0.15);
+    padding:10px 14px;
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:12px;
+    min-width:70px;
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+    transition:transform 220ms ease, background 220ms ease;
+}
+
+.timer div:hover{
+    transform:translateY(-2px);
+    background:rgba(255,255,255,0.2);
+}
+
+.timer span{
+    display:block;
+    font-size:20px;
+    font-weight:600;
+}
+
+.container{
+    max-width:800px;
+    margin:0 auto;
+    padding:44px 20px 54px;
+}
+
+.card{
+    background:var(--card-bg);
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
+    border:1px solid var(--card-border);
+    border-radius:20px;
+    padding:22px;
+    margin:18px 0;
+    box-shadow:var(--shadow);
+}
+
+.card p{
+    margin:0;
+    line-height:1.65;
+}
+
+.title{
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:1px;
+    margin-bottom:10px;
+    color:var(--accent);
+    text-transform:uppercase;
+}
+
+.final{
+    text-align:center;
+    font-style:italic;
+}
+
+.js .reveal{
+    opacity:0;
+    transform:translateY(26px);
+    transition:
+        opacity 760ms ease,
+        transform 760ms ease;
+    transition-delay:var(--delay, 0ms);
+    will-change:opacity, transform;
+}
+
+.js .reveal.is-visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+@keyframes heroReveal{
+    from{
+        opacity:0;
+        transform:translateY(18px) scale(0.985);
+        filter:blur(4px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+        filter:blur(0);
+    }
+}
+
+@media (max-width:480px){
+    .hero-content{
+        padding:16px;
+    }
+
+    .hero-word{
+        font-size:18px;
+    }
+
+    .hero-names{
+        font-size:40px;
+    }
+
+    .hero-sub{
+        font-size:16px;
+    }
+
+    .timer{
+        gap:8px;
+    }
+
+    .timer div{
+        min-width:60px;
+        padding:8px 10px;
+        font-size:14px;
+    }
+
+    .timer span{
+        font-size:18px;
+    }
+
+    .container{
+        padding:32px 14px 42px;
+    }
+
+    .card{
+        padding:22px 18px;
+        margin-bottom:20px;
+    }
+}
+
+@media (prefers-reduced-motion:reduce){
+    html{
+        scroll-behavior:auto;
+    }
+
+    .hero-content,
+    .js .reveal,
+    .timer div{
+        animation:none;
+        transition:none;
+    }
+
+    .js .reveal{
+        opacity:1;
+        transform:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero" id="top">
+    <div class="hero-content">
+        <h1 class="hero-title">
+            <span class="hero-word">Приглашение</span>
+            <span class="hero-names">Алексей &amp; Анна</span>
+        </h1>
+        <div class="hero-sub">22 августа 2026</div>
+
+        <div class="timer" aria-label="Обратный отсчёт до свадьбы">
+            <div><span id="days">0</span>дней</div>
+            <div><span id="hours">0</span>часов</div>
+            <div><span id="minutes">0</span>минут</div>
+            <div><span id="seconds">0</span>секунд</div>
+        </div>
+    </div>
+</div>
+
+<main class="container">
+    <section class="card reveal" style="--delay:0ms">
+        <div class="title">Дорогие родные и близкие!</div>
+        <p>
+            Мы женимся 🤍 Совсем скоро в нашей жизни произойдёт особенный день — мы станем семьёй.
+            Нам будет очень приятно разделить этот момент с самыми близкими и дорогими людьми.
+        </p>
+    </section>
+
+    <section class="card reveal" style="--delay:90ms">
+        <div class="title">Когда</div>
+        <p>
+            <strong>22 августа 2026</strong><br>
+            Начало регистрации — <strong>15:00</strong><br>
+            Просим приехать за 20 минут до начала церемонии.
+        </p>
+    </section>
+
+    <section class="card reveal" style="--delay:140ms">
+        <div class="title">Где</div>
+        <p>
+            Зал торжественных регистраций<br>
+            ЗАГС Калининского района, г. Чебоксары<br>
+            <strong>ул. 50 лет Октября, д. 10А</strong>
+        </p>
+    </section>
+
+    <section class="card reveal" style="--delay:190ms">
+        <div class="title">После регистрации</div>
+        <p>
+            Мы будем рады видеть вас на уютных семейных посиделках в кругу самых близких людей.
+            Тёплая атмосфера, искренние разговоры и счастливые моменты 🤍
+        </p>
+    </section>
+
+    <section class="card final reveal" style="--delay:240ms">
+        До скорой встречи!<br><br>
+        Самым ценным подарком для нас станет ваше присутствие.<br><br>
+        С любовью,<br>
+        Алексей &amp; Анна
+    </section>
+</main>
+
+<script>
+const weddingDate = new Date("2026-08-22T15:00:00+03:00").getTime();
+
+function setTimerValue(id, value){
+    const element = document.getElementById(id);
+
+    if(element){
+        element.innerText = value;
+    }
+}
+
+function updateTimer(){
+    const now = Date.now();
+    const diff = weddingDate - now;
+
+    if(diff <= 0){
+        setTimerValue("days", 0);
+        setTimerValue("hours", 0);
+        setTimerValue("minutes", 0);
+        setTimerValue("seconds", 0);
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    setTimerValue("days", days);
+    setTimerValue("hours", hours);
+    setTimerValue("minutes", minutes);
+    setTimerValue("seconds", seconds);
+}
+
+function initScrollReveal(){
+    const animatedElements = document.querySelectorAll(".reveal");
+
+    if(!("IntersectionObserver" in window)){
+        animatedElements.forEach((element) => element.classList.add("is-visible"));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if(entry.isIntersecting){
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold:0.16,
+        rootMargin:"0px 0px -8% 0px"
+    });
+
+    animatedElements.forEach((element) => observer.observe(element));
+}
+
+function initHeroParallax(){
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if(reduceMotion){
+        return;
+    }
+
+    let ticking = false;
+
+    function updateHeroShift(){
+        const shift = Math.min(window.scrollY * 0.12, 90);
+        document.documentElement.style.setProperty("--hero-shift", `${shift}px`);
+        ticking = false;
+    }
+
+    window.addEventListener("scroll", () => {
+        if(!ticking){
+            window.requestAnimationFrame(updateHeroShift);
+            ticking = true;
+        }
+    }, { passive:true });
+}
+
+updateTimer();
+setInterval(updateTimer, 1000);
+initScrollReveal();
+initHeroParallax();
+</script>
+
+</body>
+</html>
